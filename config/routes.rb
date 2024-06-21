@@ -4,6 +4,7 @@ Rails.application.routes.draw do
 
   # root 'pages#home'
 
+  post '/send_note/:note_id', to: 'notemailer_mailer#send_note', as: 'send_note'
 
   devise_for :users, controllers: {
     registrations:  'users/registrations',

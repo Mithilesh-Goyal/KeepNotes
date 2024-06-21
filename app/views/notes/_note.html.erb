@@ -12,6 +12,13 @@
     </div>
     <div class='row'>
       <div class='col'>
+        <li>
+          <%#= link_to 'Send Note', [:send_note_path, note], method: :post %>
+        </li>
+      </div>
+    </div>
+    <div class='row'>
+      <div class='col'>
         <ul>
           <% note.labels.each do |label| %>
             <li><%= label.label_name %></li>
