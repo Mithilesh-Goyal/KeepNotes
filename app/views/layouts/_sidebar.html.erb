@@ -42,15 +42,23 @@
       <%= link_to 'edit_label', new_label_path, :remote => true %>
     </div>
   </div>
-  <% @labels.each do |label| %>
-    <div class="row">
-      <div class="col col-lg-3">
-        <%= image_tag "labelicon.png", height: 30 %>
+  <% if @labels.present? %>
+    <% @labels.each do |label| %>
+      <div class="row">
+        <div class="col col-lg-3">
+          <%= image_tag "labelicon.png", height: 30 %>
+        </div>
+        <div class="col col-lg-9">
+          <%#= link_to label.label_name , notes_label_note_path(label) %>
+          <%= link_to label.label_name , label_path(label) %>
+          <%= link_to label.label_name , notes_path %>
+        </div>
       </div>
-      <div class="col col-lg-9">
-        <%= link_to label.label_name , label_path(label) %>
-      </div>
-    </div>
+    <% end %>
+  <% else %>
+    <p>No labels available.</p>
   <% end %>
+
 </div>
+
 <div id='mylabel'></div>

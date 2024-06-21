@@ -6,6 +6,8 @@ Rails.application.configure do
   # since you don't have to restart the web server when you make code changes.
   config.cache_classes = false
 
+  # ENV['GOOGLE_OAUTH_CLIENT_SECRET'] = Rails.application.credentials.dig(google_oauth_client_id)
+
   # Do not eager load code on boot.
   config.eager_load = false
 
@@ -67,17 +69,30 @@ Rails.application.configure do
 
   config.active_record.dump_schema_after_migration = false
 
-  config.action_mailer.delivery_method = :smtp
-  # host = 'sangeetadhiman2003@gmail.com' #replace with your own url
-   config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }
+#   config.action_mailer.delivery_method = :smtp
+#    config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }
 
-# SMTP settings for gmail
-config.action_mailer.smtp_settings = {
-  :address              => "smtp.gmail.com",
-  :port                 => 587,
-  :user_name            => "goyalmithilesh24@gmail.com",
-  :password             => "gsmiovukycyphoxj",
-  :authentication       => "plain",
-  :enable_starttls_auto => true
-}
+
+# # SMTP settings for gmail
+# config.action_mailer.smtp_settings = {
+#   :address              => "smtp.gmail.com",
+#   :port                 => 587,
+#   :user_name            => "mithilesh.goyal1@gmail.com",
+#   :password             => "Mithilesh@123",
+#   :authentication       => "plain",
+#   :enable_starttls_auto => true
+# }
+
+
+# config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }
+# config.action_mailer.delivery_method = :smtp
+# config.action_mailer.smtp_settings = {
+#   address: 'smtp.gmail.com',
+#   port: 587,
+#   user_name: 'mithilesh.goyal1@gmail.com',
+#   password: 'brkn okfv mnsx smsn',
+#   authentication: 'plain',
+#   enable_starttls_auto: true
+# }
+
 end

@@ -47,14 +47,21 @@ gem 'uuidable'
 gem 'paranoia'
 gem 'sidekiq'
 gem 'onesignal', '~> 1.0.1'
+gem 'therubyracer'
+gem 'devise'
+gem 'omniauth'
+gem 'omniauth-digitalocean'
+gem 'omniauth-google-oauth2'
+gem "omniauth-rails_csrf_protection" , "~>1.0"
+gem 'pagy'
+gem 'dotenv-rails'
 
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'byebug', platform: :mri
+  gem 'rspec-rails'
 end
-
-
 
 group :development do
   # Access an IRB console on exception pages or by using <%= console %> anywhere in the code.

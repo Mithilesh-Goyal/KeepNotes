@@ -1,5 +1,17 @@
 Rails.application.routes.draw do
-  root "notes#index"
+
+  root 'notes#index'
+
+  # root 'pages#home'
+
+  post '/send_note/:note_id', to: 'notemailer_mailer#send_note', as: 'send_note'
+
+  devise_for :users, controllers: {
+    registrations:  'users/registrations',
+    sessions:  'users/sessions',
+    omniauth_callbacks: 'users/omniauth_callbacks'
+  }
+
   get 'notes/archived', :to => 'notes#archived'
   get 'notes/bin', :to => 'notes#bin'
   get 'notes/show_label', :to => 'notes#show_label'
@@ -7,6 +19,9 @@ Rails.application.routes.draw do
   get "note/notesshow" => 'note#notesshow', :as => :notesshow
   get 'notes/search', :to => 'notes#search'
   get '/update/:id' , to: "root#update"
+  get 'notes/label_note', :to => 'notes#label_note'
+  # get 'notes/home', :to => 'notes#home'
+  # get 'notes/user', :to => 'notes#user'
 
   resources :notes do
     member do
@@ -30,4 +45,30 @@ Rails.application.routes.draw do
     end
   end
   resources :labels
+
+  # Rails.application.routes.draw do
+  get 'pages/home'
+  # resources :consumers
+  # # mount_devise_token_auth_for 'User', at: 'auth'
+
+  #   root to: 'users#new'
+
+  #   get 'users/new' => 'users#new', as: :new_user
+  #   post 'users' => 'users#create'
+
+  #   # ----- add these lines here: -----
+
+  #   # log in page with form:
+  #   get '/login'     => 'sessions#new'
+
+  #   # create (post) action for when log in form is submitted:
+  #   post '/login'    => 'sessions#create'
+
+  #   # delete action to log out:
+  #   delete '/logout' => 'sessions#destroy'
+
+  #     # ----- end of added lines -----
+
+  # end
+
 end
