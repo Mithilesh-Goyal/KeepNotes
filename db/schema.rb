@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_11_16_052133) do
+ActiveRecord::Schema.define(version: 2026_12_17_100000) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -81,6 +81,15 @@ ActiveRecord::Schema.define(version: 2023_11_16_052133) do
     t.string "unique_id"
     t.datetime "reminder"
     t.string "background_image"
+    t.string "kind", default: "text", null: false
+    t.jsonb "checklist", default: [], null: false
+    t.string "tags", default: [], null: false, array: true
+    t.boolean "reminder_done", default: false, null: false
+    t.datetime "trashed_at"
+    t.text "search_text"
+    t.index ["status", "stage"], name: "index_notes_on_status_and_stage"
+    t.index ["tags"], name: "index_notes_on_tags", using: :gin
+    t.index ["updated_at"], name: "index_notes_on_updated_at"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
