@@ -9,8 +9,8 @@ default: &default
   encoding: unicode
   database: sample_postgres_development
   pool: 5
-  host: localhost
-  username: postgres
+  host: <%= ENV.fetch("DB_HOST", "localhost") %>
+  username: <%= ENV.fetch("DB_USER", "postgres") %>
   password: postgres
 
 development:

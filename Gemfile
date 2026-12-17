@@ -37,7 +37,7 @@ gem 'jbuilder', '~> 2.5'
 
 gem 'simple_form'
 gem 'whenever', require: false
-gem 'bootstrap'
+gem 'bootstrap', '5.3.1'
 gem 'activestorage'
 gem 'popper'
 gem 'jquery-turbolinks'
