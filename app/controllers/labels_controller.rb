@@ -1,67 +1,54 @@
 class LabelsController < ApplicationController
+  before_action :set_label, only: [:update, :destroy]
 
-    def index
-      @labels = Label.all
-      @labels = Label.where("label_name LIKE ? ","%#{params[:query.downcase]}%" )
+  def index
+    respond_to do |format|
+      format.html { redirect_to root_path }
+      format.json { render json: { labels: Label.order(Arel.sql('LOWER(label_name)')).map { |l| label_json(l) } } }
     end
-
-    def show
-      @notes = Note.all
-      @labels = Label.all
-      @label = Label.find(params[:id])
-      @notes = @label.notes
-    end
-
-    def shownotes
-      @label = Label.find(params[:id])
-      @notes = @label.notes
-    end
-
-    def new
-      @label = Label.new
-
-    end
-
-    def create
-      @label = Label.new(label_params)
-      if @label.save
-         redirect_to @label
-      else
-        render :new
-      end
-    end
-
-    def edit
-      @label = Label.find(params[:id])
-    end
-
-    def update
-      @label = Label.find_by_id(params[:id])
-
-      if @label.update(label_params)
-        redirect_to label_path(@label)
-      else
-        render :edit
-      end
-    end
-
-    def destroy
-      @label = Label.find(params[:id])
-      @label.destroy
-      redirect_to root_path :id
-    end
-
-    def new_label
-      @labels = Label.all
-    end
-
-
-   private
-      def set_label
-        @label = Label.find(params[:id])
-      end
-
-      def label_params
-        params.require(:label).permit(:label_name , :note_id)
-      end
   end
+
+  # Opens the app on the notes of a label.
+  def show
+    @initial_view = 'notes'
+    @label_id = params[:id]
+    render 'notes/index', formats: [:html]
+  end
+
+  def create
+    label = Label.new(label_params)
+    if label.save
+      render json: { label: label_json(label) }, status: :created
+    else
+      render_errors(label)
+    end
+  end
+
+  def update
+    if @label.update(label_params)
+      render json: { label: label_json(@label) }
+    else
+      render_errors(@label)
+    end
+  end
+
+  # Removes the label only; its notes are kept.
+  def destroy
+    @label.destroy
+    head :no_content
+  end
+
+  private
+
+  def set_label
+    @label = Label.find(params[:id])
+  end
+
+  def label_json(label)
+    { id: label.id, name: label.label_name }
+  end
+
+  def label_params
+    params.require(:label).permit(:label_name)
+  end
+end

@@ -1,27 +1,27 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="light">
   <head>
-    <title>Keepnotes</title>
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>KeepNotes</title>
     <%= csrf_meta_tags %>
-    <%= stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track': 'reload' %>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-
-    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
-  </head>
     <%= favicon_link_tag asset_path('notesicon.jpg') %>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      (function () {
+        var theme = 'light';
+        try {
+          theme = localStorage.getItem('kn-theme') ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <%= stylesheet_link_tag 'application', media: 'all' %>
+    <%= javascript_include_tag 'application', defer: true %>
+  </head>
   <body>
-   <%= render '/shared/header' %>
-   <%= yield :sidebar %>
     <%= yield %>
-     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous">
-
-     <%#= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
-     <%#= javascript_include_tag 'notes' %>
-     </script>
-     <div id='mynote'></div>
-     <div id='mynewnote'></div>
-     <div id='mylabel'></div>
   </body>
 </html>
